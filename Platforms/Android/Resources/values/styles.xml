@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<resources>
+
+	<style name="MainTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+		<!-- Required Material values -->
+		<item name="colorPrimary">@android:color/holo_blue_light</item>
+		<item name="colorPrimaryVariant">@android:color/holo_blue_dark</item>
+		<item name="colorOnPrimary">@android:color/white</item>
+
+		<!-- MAUI 8/9 uses default splash automatically, so no splash attributes needed -->
+
+		<!-- Your custom background -->
+		<item name="android:colorBackground">@android:color/white</item>
+
+		<!-- Disable dark mode (optional, recommended for consistency) -->
+		<item name="android:forceDarkAllowed">false</item>
+	</style>
+
+	<style name="MainTheme.Dark" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+		<item name="android:colorBackground">@android:color/black</item>
+	</style>
+
+</resources>

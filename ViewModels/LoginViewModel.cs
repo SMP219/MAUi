@@ -1,0 +1,80 @@
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using PApp.Services;
+using PApp.Views;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+
+namespace PApp.ViewModels
+{
+    public partial class LoginViewModel : ObservableObject
+    {
+
+        private readonly LoginService _loginService;
+
+        public LoginViewModel(LoginService loginService)
+        {
+            _loginService = loginService;
+        }
+
+        [ObservableProperty]
+        private string _username;
+
+        [ObservableProperty]
+        private string _password;
+
+        [ObservableProperty]
+        private string _errorMessage;
+
+        [RelayCommand]
+        public async Task Login()
+        {
+            if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(Password))
+            {
+                ErrorMessage = "Username and password cannot be empty.";
+                return;
+            }
+
+            try
+            {
+                var response = await _loginService.LoginAsync(Username, Password);
+
+                if (response == null)
+                {
+                    ErrorMessage = "Login failed. Invalid username or password.";
+                    return;
+                }
+
+                Username = string.Empty;
+                Password = string.Empty;
+
+                await SecureStorage.SetAsync("auth_token", response.Token);
+
+                switch (response.Role?.ToLower())
+                {
+                    case "student":
+                        await Shell.Current.GoToAsync("StudentPage");
+                        break;
+
+                    case "faculty":
+                        await Shell.Current.GoToAsync("FacultyPage");
+                        break;
+
+                    case "admin":
+                        await Shell.Current.GoToAsync("LandingPage");
+                        break;
+
+                    default:
+                        ErrorMessage = "Unknown role. Contact admin.";
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage = $"Error: {ex.Message}";
+            }
+        }
+    }
+}

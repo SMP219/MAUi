@@ -1,0 +1,319 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>PApp</name>
+    </assembly>
+    <members>
+        <member name="T:PApp.ViewModels.AdminViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:PApp.ViewModels.AdminViewModel.Name">
+            <inheritdoc cref="F:PApp.ViewModels.AdminViewModel._name"/>
+        </member>
+        <member name="P:PApp.ViewModels.AdminViewModel.Password">
+            <inheritdoc cref="F:PApp.ViewModels.AdminViewModel._password"/>
+        </member>
+        <member name="P:PApp.ViewModels.AdminViewModel.Username">
+            <inheritdoc cref="F:PApp.ViewModels.AdminViewModel._username"/>
+        </member>
+        <member name="P:PApp.ViewModels.AdminViewModel.Role">
+            <inheritdoc cref="F:PApp.ViewModels.AdminViewModel._role"/>
+        </member>
+        <member name="P:PApp.ViewModels.AdminViewModel.ErrorMessage">
+            <inheritdoc cref="F:PApp.ViewModels.AdminViewModel._errorMessage"/>
+        </member>
+        <member name="P:PApp.ViewModels.AdminViewModel.Limit">
+            <inheritdoc cref="F:PApp.ViewModels.AdminViewModel._limit"/>
+        </member>
+        <member name="P:PApp.ViewModels.AdminViewModel.FilterUserId">
+            <inheritdoc cref="F:PApp.ViewModels.AdminViewModel._filterUserId"/>
+        </member>
+        <member name="P:PApp.ViewModels.AdminViewModel.FilterAction">
+            <inheritdoc cref="F:PApp.ViewModels.AdminViewModel._filterAction"/>
+        </member>
+        <member name="P:PApp.ViewModels.AdminViewModel.FilterSuccess">
+            <inheritdoc cref="F:PApp.ViewModels.AdminViewModel._filterSuccess"/>
+        </member>
+        <member name="P:PApp.ViewModels.AdminViewModel.StatusMessage">
+            <inheritdoc cref="F:PApp.ViewModels.AdminViewModel._statusMessage"/>
+        </member>
+        <member name="P:PApp.ViewModels.AdminViewModel.Latitude">
+            <inheritdoc cref="F:PApp.ViewModels.AdminViewModel._latitude"/>
+        </member>
+        <member name="P:PApp.ViewModels.AdminViewModel.Longitude">
+            <inheritdoc cref="F:PApp.ViewModels.AdminViewModel._longitude"/>
+        </member>
+        <member name="P:PApp.ViewModels.AdminViewModel.Logs">
+            <inheritdoc cref="F:PApp.ViewModels.AdminViewModel._logs"/>
+        </member>
+        <member name="F:PApp.ViewModels.AdminViewModel.createUserCommand">
+            <summary>The backing field for <see cref="P:PApp.ViewModels.AdminViewModel.CreateUserCommand"/>.</summary>
+        </member>
+        <member name="P:PApp.ViewModels.AdminViewModel.CreateUserCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PApp.ViewModels.AdminViewModel.CreateUser"/>.</summary>
+        </member>
+        <member name="F:PApp.ViewModels.AdminViewModel.loadLogsCommand">
+            <summary>The backing field for <see cref="P:PApp.ViewModels.AdminViewModel.LoadLogsCommand"/>.</summary>
+        </member>
+        <member name="P:PApp.ViewModels.AdminViewModel.LoadLogsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PApp.ViewModels.AdminViewModel.LoadLogs"/>.</summary>
+        </member>
+        <member name="F:PApp.ViewModels.AdminViewModel.setLocationCommand">
+            <summary>The backing field for <see cref="P:PApp.ViewModels.AdminViewModel.SetLocationCommand"/>.</summary>
+        </member>
+        <member name="P:PApp.ViewModels.AdminViewModel.SetLocationCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PApp.ViewModels.AdminViewModel.SetLocationAsync"/>.</summary>
+        </member>
+        <member name="F:PApp.ViewModels.AdminViewModel.logoutCommand">
+            <summary>The backing field for <see cref="P:PApp.ViewModels.AdminViewModel.LogoutCommand"/>.</summary>
+        </member>
+        <member name="P:PApp.ViewModels.AdminViewModel.LogoutCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PApp.ViewModels.AdminViewModel.Logout"/>.</summary>
+        </member>
+        <member name="T:PApp.ViewModels.FacultyViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:PApp.ViewModels.FacultyViewModel.Passcode">
+            <inheritdoc cref="F:PApp.ViewModels.FacultyViewModel._passcode"/>
+        </member>
+        <member name="P:PApp.ViewModels.FacultyViewModel.StatusMessage">
+            <inheritdoc cref="F:PApp.ViewModels.FacultyViewModel._statusMessage"/>
+        </member>
+        <member name="P:PApp.ViewModels.FacultyViewModel.SelectedDate">
+            <inheritdoc cref="F:PApp.ViewModels.FacultyViewModel._selectedDate"/>
+        </member>
+        <member name="P:PApp.ViewModels.FacultyViewModel.SelectedDateQrCode">
+            <inheritdoc cref="F:PApp.ViewModels.FacultyViewModel._selectedDateQrCode"/>
+        </member>
+        <member name="P:PApp.ViewModels.FacultyViewModel.HasSelectedDateQr">
+            <inheritdoc cref="F:PApp.ViewModels.FacultyViewModel._hasSelectedDateQr"/>
+        </member>
+        <member name="P:PApp.ViewModels.FacultyViewModel.StudentsForDate">
+            <inheritdoc cref="F:PApp.ViewModels.FacultyViewModel._studentsForDate"/>
+        </member>
+        <member name="F:PApp.ViewModels.FacultyViewModel.generateQrCommand">
+            <summary>The backing field for <see cref="P:PApp.ViewModels.FacultyViewModel.GenerateQrCommand"/>.</summary>
+        </member>
+        <member name="P:PApp.ViewModels.FacultyViewModel.GenerateQrCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PApp.ViewModels.FacultyViewModel.GenerateQr"/>.</summary>
+        </member>
+        <member name="F:PApp.ViewModels.FacultyViewModel.loadAttendanceCommand">
+            <summary>The backing field for <see cref="P:PApp.ViewModels.FacultyViewModel.LoadAttendanceCommand"/>.</summary>
+        </member>
+        <member name="P:PApp.ViewModels.FacultyViewModel.LoadAttendanceCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PApp.ViewModels.FacultyViewModel.LoadAttendance"/>.</summary>
+        </member>
+        <member name="F:PApp.ViewModels.FacultyViewModel.loadQrForSelectedDateCommand">
+            <summary>The backing field for <see cref="P:PApp.ViewModels.FacultyViewModel.LoadQrForSelectedDateCommand"/>.</summary>
+        </member>
+        <member name="P:PApp.ViewModels.FacultyViewModel.LoadQrForSelectedDateCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PApp.ViewModels.FacultyViewModel.LoadQrForSelectedDateAsync"/>.</summary>
+        </member>
+        <member name="F:PApp.ViewModels.FacultyViewModel.logoutCommand">
+            <summary>The backing field for <see cref="P:PApp.ViewModels.FacultyViewModel.LogoutCommand"/>.</summary>
+        </member>
+        <member name="P:PApp.ViewModels.FacultyViewModel.LogoutCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PApp.ViewModels.FacultyViewModel.Logout"/>.</summary>
+        </member>
+        <member name="T:PApp.ViewModels.LoginViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:PApp.ViewModels.LoginViewModel.Username">
+            <inheritdoc cref="F:PApp.ViewModels.LoginViewModel._username"/>
+        </member>
+        <member name="P:PApp.ViewModels.LoginViewModel.Password">
+            <inheritdoc cref="F:PApp.ViewModels.LoginViewModel._password"/>
+        </member>
+        <member name="P:PApp.ViewModels.LoginViewModel.ErrorMessage">
+            <inheritdoc cref="F:PApp.ViewModels.LoginViewModel._errorMessage"/>
+        </member>
+        <member name="F:PApp.ViewModels.LoginViewModel.loginCommand">
+            <summary>The backing field for <see cref="P:PApp.ViewModels.LoginViewModel.LoginCommand"/>.</summary>
+        </member>
+        <member name="P:PApp.ViewModels.LoginViewModel.LoginCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PApp.ViewModels.LoginViewModel.Login"/>.</summary>
+        </member>
+        <member name="T:PApp.ViewModels.StudentViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:PApp.ViewModels.StudentViewModel.Code">
+            <inheritdoc cref="F:PApp.ViewModels.StudentViewModel._code"/>
+        </member>
+        <member name="P:PApp.ViewModels.StudentViewModel.StatusMessage">
+            <inheritdoc cref="F:PApp.ViewModels.StudentViewModel._statusMessage"/>
+        </member>
+        <member name="P:PApp.ViewModels.StudentViewModel.MarkedAt">
+            <inheritdoc cref="F:PApp.ViewModels.StudentViewModel._markedAt"/>
+        </member>
+        <member name="P:PApp.ViewModels.StudentViewModel.IsVisible">
+            <inheritdoc cref="F:PApp.ViewModels.StudentViewModel._isVisible"/>
+        </member>
+        <member name="F:PApp.ViewModels.StudentViewModel.markAttendanceCommand">
+            <summary>The backing field for <see cref="P:PApp.ViewModels.StudentViewModel.MarkAttendanceCommand"/>.</summary>
+        </member>
+        <member name="P:PApp.ViewModels.StudentViewModel.MarkAttendanceCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PApp.ViewModels.StudentViewModel.MarkAttendance"/>.</summary>
+        </member>
+        <member name="F:PApp.ViewModels.StudentViewModel.logoutCommand">
+            <summary>The backing field for <see cref="P:PApp.ViewModels.StudentViewModel.LogoutCommand"/>.</summary>
+        </member>
+        <member name="P:PApp.ViewModels.StudentViewModel.LogoutCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:PApp.ViewModels.StudentViewModel.Logout"/>.</summary>
+        </member>
+        <member name="T:PApp.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Name">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Name" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Password">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Password" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Username">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Username" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Role">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Role" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ErrorMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ErrorMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Limit">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Limit" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.FilterUserId">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "FilterUserId" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.FilterAction">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "FilterAction" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.FilterSuccess">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "FilterSuccess" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.StatusMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "StatusMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Latitude">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Latitude" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Longitude">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Longitude" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Logs">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Logs" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Passcode">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Passcode" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedDate">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedDate" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedDateQrCode">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedDateQrCode" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.HasSelectedDateQr">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "HasSelectedDateQr" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.StudentsForDate">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "StudentsForDate" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Code">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Code" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.MarkedAt">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "MarkedAt" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsVisible">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsVisible" generated properties.</summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Name">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Name" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Password">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Password" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Username">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Username" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Role">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Role" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ErrorMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ErrorMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Limit">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Limit" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.FilterUserId">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "FilterUserId" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.FilterAction">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "FilterAction" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.FilterSuccess">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "FilterSuccess" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.StatusMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "StatusMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Latitude">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Latitude" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Longitude">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Longitude" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Logs">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Logs" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Passcode">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Passcode" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedDate">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedDate" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedDateQrCode">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedDateQrCode" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.HasSelectedDateQr">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "HasSelectedDateQr" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.StudentsForDate">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "StudentsForDate" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Code">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Code" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.MarkedAt">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "MarkedAt" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsVisible">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsVisible" generated properties.</summary>
+        </member>
+    </members>
+</doc>

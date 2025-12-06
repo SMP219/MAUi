@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
+             x:Class="PApp.Views.StudentView"
+             Title="Student">
+
+    <!-- Top-right Logout -->
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Logout"
+                     Priority="0"
+                     Order="Primary"
+                     Command="{Binding LogoutCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <!-- Hide Shell back button -->
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" IsEnabled="False" />
+    </Shell.BackButtonBehavior>
+
+    <Grid Padding="20" RowDefinitions="Auto,*,Auto">
+
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Spacing="4">
+            <Label Text="Scan QR to Mark Attendance"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+            <Label Text="{Binding StatusMessage}"
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   TextColor="Gray" />
+        </VerticalStackLayout>
+
+        <!-- Scanner area -->
+        <Frame Grid.Row="1"
+               Padding="10"
+               Margin="0,20"
+               HasShadow="True"
+               CornerRadius="20"
+               BorderColor="#DDDDDD">
+            <VerticalStackLayout Spacing="10"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center">
+
+                <zxing:CameraBarcodeReaderView
+                    x:Name="cameraView"
+                    HeightRequest="250"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    IsVisible="False"
+                    IsDetecting="False"
+                    BarcodesDetected="CameraView_BarcodeDetected" />
+
+                <Label Text="Align the QR code inside the frame"
+                       FontSize="12"
+                       HorizontalOptions="Center"
+                       TextColor="Gray" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Info card -->
+        <Frame Grid.Row="2"
+               Padding="16"
+               CornerRadius="16"
+               HasShadow="True"
+               BorderColor="#EEEEEE"
+               Margin="0,10,0,0">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Scanned Code"
+                       TextColor="Black"
+                       FontAttributes="Bold"
+                       FontSize="14" />
+                <Label Text="{Binding Code}"
+                       LineBreakMode="CharacterWrap"
+                       FontSize="13"
+                       TextColor="DimGray" />
+
+                <BoxView HeightRequest="1"
+                         Margin="0,8"
+                         BackgroundColor="#EEEEEE" />
+
+                <Label Text="Marked At"
+                       TextColor="Black"
+                       FontAttributes="Bold"
+                       FontSize="14" />
+                <Label Text="{Binding MarkedAt}"
+                       LineBreakMode="CharacterWrap"
+                       FontSize="13"
+                       TextColor="DimGray" />
+            </VerticalStackLayout>
+        </Frame>
+
+    </Grid>
+</ContentPage>

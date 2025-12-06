@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PApp.Views.AdminView"
+             Title="Admin">
+
+    <!-- Top-right Logout -->
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Logout"
+                     Priority="0"
+                     Order="Primary"
+                     Command="{Binding LogoutCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <!-- Hide Shell back button -->
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" IsEnabled="False" />
+    </Shell.BackButtonBehavior>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Header -->
+            <Label Text="Admin Panel"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <!-- Create User Card -->
+            <Frame Padding="16"
+                   CornerRadius="16"
+                   HasShadow="True"
+                   BorderColor="#EEEEEE">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Create User"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <Entry Placeholder="Name"
+                           Text="{Binding Name}" />
+
+                    <Entry Placeholder="Username"
+                           Text="{Binding Username}" />
+
+                    <Entry Placeholder="Password"
+                           Text="{Binding Password}"
+                           IsPassword="True" />
+
+                    <Entry Placeholder="Role (admin/faculty/student)"
+                           Text="{Binding Role}" />
+
+                    <Label Text="{Binding ErrorMessage}"
+                           TextColor="Red"
+                           FontSize="12" />
+
+                    <Button Text="Create User"
+                            Command="{Binding CreateUserCommand}"
+                            BackgroundColor="#4CAF50"
+                            TextColor="White" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Set Location Card -->
+            <Frame Padding="16"
+                   CornerRadius="16"
+                   HasShadow="True"
+                   BorderColor="#EEEEEE">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Set Allowed Location"
+                           FontSize="18"
+                           TextColor="Black"
+                           FontAttributes="Bold" />
+
+                    <Entry Placeholder="Latitude"
+                           Text="{Binding Latitude}"
+                           TextColor="Black"
+                           Keyboard="Numeric" />
+
+                    <Entry Placeholder="Longitude"
+                           Text="{Binding Longitude}"
+                           TextColor="Black"
+                           Keyboard="Numeric" />
+
+                    <Button Text="Save Location"
+                            Command="{Binding SetLocationCommand}"
+                            BackgroundColor="#FF9800"
+                            TextColor="White" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Logs Card -->
+            <!-- Logs Card -->
+            <Frame Padding="16"
+       CornerRadius="16"
+       HasShadow="True"
+       BorderColor="#EEEEEE">
+                <VerticalStackLayout Spacing="8">
+
+                    <!-- Header row for logs -->
+                    <Grid ColumnDefinitions="*,Auto"
+              VerticalOptions="Center">
+                        <Label Text="Activity Logs"
+                               TextColor="Black"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   Grid.Column="0" />
+
+                        <Button Text="Refresh"
+                    Command="{Binding LoadLogsCommand}"
+                    BackgroundColor="#2196F3"
+                    TextColor="White"
+                    FontSize="12"
+                    Padding="8,4"
+                    Grid.Column="1" />
+                    </Grid>
+
+                    <!-- Simple filter: Limit -->
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="Limit:"
+                               TextColor="Black"
+                   VerticalOptions="Center" />
+                        <Entry Text="{Binding Limit}"
+                               TextColor="Black"
+                   Keyboard="Numeric"
+                   WidthRequest="80" />
+
+
+            <Entry Placeholder="User Id"
+                   Text="{Binding FilterUserId}"
+                   TextColor="Black"
+                   Keyboard="Numeric"
+                   WidthRequest="80" />
+
+                        <Entry Placeholder="Action"
+                   Text="{Binding FilterAction}"
+                   TextColor="Black"
+                   WidthRequest="120" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="{Binding StatusMessage}"
+               FontSize="12"
+               TextColor="Gray" />
+
+                    <CollectionView ItemsSource="{Binding Logs}"
+                        Margin="0,8,0,0">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame Padding="8"
+                           Margin="0,4"
+                           CornerRadius="10"
+                           HasShadow="False"
+                           BorderColor="#DDDDDD">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding Action}"
+                                   FontAttributes="Bold"
+                                   FontSize="14" />
+
+                                        <Label Text="{Binding Info}"
+                                   FontSize="13"
+                                   TextColor="DimGray" />
+
+                                        <HorizontalStackLayout Spacing="10">
+                                            <Label Text="{Binding Timestamp}"
+                                       FontSize="11"
+                                       TextColor="Gray" />
+                                            <Label Text="User:"
+                                       FontSize="11"
+                                       TextColor="Gray" />
+                                            <Label Text="{Binding UserId}"
+                                       FontSize="11"
+                                       TextColor="Gray" />
+                                            <Label Text="{Binding Success}"
+                                       FontSize="11"
+                                       TextColor="Gray" />
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

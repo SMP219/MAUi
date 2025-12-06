@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PApp.MainPage"
+             Title="Login">
+
+    <!-- Hide Shell back button -->
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" IsEnabled="False" />
+    </Shell.BackButtonBehavior>
+
+    <Grid Padding="20">
+        <ScrollView>
+            <VerticalStackLayout Spacing="30"
+                                 VerticalOptions="CenterAndExpand">
+
+                <!-- Header -->
+                <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                    <Label Text="Welcome"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center" />
+                    <Label Text="Please sign in to continue"
+                           FontSize="14"
+                           TextColor="Gray"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- Login Card -->
+                <Frame Padding="20"
+                       CornerRadius="18"
+                       HasShadow="True"
+                       BorderColor="#DDDDDD">
+                    <VerticalStackLayout Spacing="16">
+
+                        <Entry Placeholder="Username"
+                               Text="{Binding Username}"
+                               TextColor="Black"
+                               ClearButtonVisibility="WhileEditing" />
+
+                        <Entry Placeholder="Password"
+                               Text="{Binding Password}"
+                               TextColor="Black"
+                               IsPassword="True"
+                               ClearButtonVisibility="WhileEditing" />
+
+                        <Label Text="{Binding ErrorMessage}"
+                               TextColor="Red"
+                               FontSize="12" />
+
+                        <Button Text="Login"
+                                Command="{Binding LoginCommand}"
+                                BackgroundColor="#4CAF50"
+                                TextColor="White"
+                                CornerRadius="12"
+                                HeightRequest="44" />
+                    </VerticalStackLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
