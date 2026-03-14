@@ -2,8 +2,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.Maui.Media; // for FileResult
 
 namespace PApp.Services
 {
@@ -45,6 +47,26 @@ namespace PApp.Services
             return await _apiClient.GetAsync<LocationR>(
                 "student/location",
                 bearerToken: token
+            );
+        }
+
+        public async Task<StudentFaceResponse?> VerifyFaceAsync(FileResult selfie)
+        {
+            var token = await SecureStorage.GetAsync("auth_token");
+            if (string.IsNullOrEmpty(token))
+                throw new InvalidOperationException("No auth token. Please log in again.");
+
+            using var content = new MultipartFormDataContent();
+
+            var stream = await selfie.OpenReadAsync();
+            var fileContent = new StreamContent(stream);
+            fileContent.Headers.ContentType = new MediaTypeHeaderValue("image/jpeg");
+            content.Add(fileContent, "selfie", selfie.FileName ?? "selfie.jpg");
+
+            return await _apiClient.PostMultipartAsync<StudentFaceResponse>(
+                "student/face/verify",
+                content,
+                token
             );
         }
     }

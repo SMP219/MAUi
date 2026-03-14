@@ -11,6 +11,7 @@
             </ResourceDictionary.MergedDictionaries>
             <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
             <local:BoolToColorConverter x:Key="BoolToColorConverter" />
+            <local:StringHasLengthConverter x:Key="StringHasLengthConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

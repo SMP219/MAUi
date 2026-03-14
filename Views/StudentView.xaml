@@ -18,24 +18,51 @@
         <BackButtonBehavior IsVisible="False" IsEnabled="False" />
     </Shell.BackButtonBehavior>
 
-    <Grid Padding="20" RowDefinitions="Auto,*,Auto">
+    <VerticalStackLayout Spacing="20" Padding="20">
 
         <!-- Header -->
-        <VerticalStackLayout Grid.Row="0" Spacing="4">
-            <Label Text="Scan QR to Mark Attendance"
-                   FontSize="24"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center" />
-            <Label Text="{Binding StatusMessage}"
-                   FontSize="14"
-                   HorizontalOptions="Center"
-                   TextColor="Gray" />
-        </VerticalStackLayout>
+        <Label Text="Attendance Marking"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
 
-        <!-- Scanner area -->
-        <Frame Grid.Row="1"
+        <Label Text="{Binding StatusMessage}"
+               FontSize="16"
+               TextColor="Gray"
+               HorizontalOptions="Center"
+               HorizontalTextAlignment="Center" />
+
+        <!-- Verify Face button - enabled only if in location -->
+        <Button Text="Verify Face (Required)"
+                Command="{Binding VerifyFaceCommand}"
+                IsEnabled="{Binding IsInLocation}"
+                BackgroundColor="#2196F3"
+                TextColor="White"
+                CornerRadius="10"
+                Padding="20"
+                Margin="0,10,0,0" />
+
+        <!-- Scan QR button - enabled only after face success -->
+        <Button Text="Scan QR Code"
+                Command="{Binding ScanQrCommand}"
+                IsEnabled="{Binding QrScanEnabled}"
+                BackgroundColor="#4CAF50"
+                TextColor="White"
+                CornerRadius="10"
+                Padding="20"
+                Margin="0,10,0,0" />
+
+        <!-- QR countdown timer label -->
+        <Label Text="{Binding QrCountdownSeconds, StringFormat='QR scan window: {0} seconds remaining'}"
+               IsVisible="{Binding QrScanEnabled}"
+               FontSize="14"
+               TextColor="Orange"
+               HorizontalOptions="Center"
+               Margin="0,5,0,0" />
+
+        <!-- Scanner area - only visible when QR scanning is active -->
+        <Frame IsVisible="{Binding QrScanEnabled}"
                Padding="10"
-               Margin="0,20"
                HasShadow="True"
                CornerRadius="20"
                BorderColor="#DDDDDD">
@@ -48,8 +75,8 @@
                     HeightRequest="250"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"
-                    IsVisible="False"
-                    IsDetecting="False"
+                    IsVisible="{Binding QrScanEnabled}"
+                    IsDetecting="{Binding QrScanEnabled}"
                     BarcodesDetected="CameraView_BarcodeDetected" />
 
                 <Label Text="Align the QR code inside the frame"
@@ -59,13 +86,13 @@
             </VerticalStackLayout>
         </Frame>
 
-        <!-- Info card -->
-        <Frame Grid.Row="2"
-               Padding="16"
+        <!-- Info card (your existing) -->
+        <Frame Padding="16"
                CornerRadius="16"
                HasShadow="True"
                BorderColor="#EEEEEE"
-               Margin="0,10,0,0">
+               Margin="0,10,0,0"
+               IsVisible="{Binding Code, Converter={StaticResource StringHasLengthConverter}}">
             <VerticalStackLayout Spacing="8">
                 <Label Text="Scanned Code"
                        TextColor="Black"
@@ -90,6 +117,5 @@
                        TextColor="DimGray" />
             </VerticalStackLayout>
         </Frame>
-
-    </Grid>
+    </VerticalStackLayout>
 </ContentPage>
