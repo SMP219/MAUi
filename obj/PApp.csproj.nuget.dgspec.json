@@ -37,11 +37,11 @@
             "targetAlias": "net9.0-android",
             "projectReferences": {}
           },
-          "net9.0-ios26.0": {
+          "net9.0-ios26.2": {
             "targetAlias": "net9.0-ios",
             "projectReferences": {}
           },
-          "net9.0-maccatalyst26.0": {
+          "net9.0-maccatalyst26.2": {
             "targetAlias": "net9.0-maccatalyst",
             "projectReferences": {}
           }
@@ -56,7 +56,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.200"
       },
       "frameworks": {
         "net9.0-android35.0": {
@@ -87,6 +87,10 @@
               "target": "Package",
               "version": "[9.0.14, )",
               "autoReferenced": true
+            },
+            "Plugin.Maui.Biometric": {
+              "target": "Package",
+              "version": "[0.0.5, )"
             },
             "ZXing.Net.Maui.Controls": {
               "target": "Package",
@@ -123,7 +127,7 @@
             },
             {
               "name": "Microsoft.NETCore.App.Ref",
-              "version": "[9.0.11, 9.0.11]"
+              "version": "[9.0.14, 9.0.14]"
             },
             {
               "name": "Microsoft.WindowsDesktop.App.Ref",
@@ -138,9 +142,9 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.104/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.200/PortableRuntimeIdentifierGraph.json"
         },
-        "net9.0-ios26.0": {
+        "net9.0-ios26.2": {
           "targetAlias": "net9.0-ios",
           "dependencies": {
             "CommunityToolkit.Mvvm": {
@@ -169,6 +173,10 @@
               "version": "[9.0.14, )",
               "autoReferenced": true
             },
+            "Plugin.Maui.Biometric": {
+              "target": "Package",
+              "version": "[0.0.5, )"
+            },
             "ZXing.Net.Maui.Controls": {
               "target": "Package",
               "version": "[0.6.0, )"
@@ -191,16 +199,16 @@
               "version": "[9.0.14, 9.0.14]"
             },
             {
-              "name": "Microsoft.iOS.Ref.net9.0_26.0",
-              "version": "[26.0.9769, 26.0.9769]"
+              "name": "Microsoft.iOS.Ref.net9.0_26.2",
+              "version": "[26.2.9000, 26.2.9000]"
             },
             {
-              "name": "Microsoft.iOS.Runtime.iossimulator-x64.net9.0_26.0",
-              "version": "[26.0.9769, 26.0.9769]"
+              "name": "Microsoft.iOS.Runtime.iossimulator-x64.net9.0_26.2",
+              "version": "[26.2.9000, 26.2.9000]"
             },
             {
               "name": "Microsoft.NETCore.App.Ref",
-              "version": "[9.0.11, 9.0.11]"
+              "version": "[9.0.14, 9.0.14]"
             },
             {
               "name": "Microsoft.WindowsDesktop.App.Ref",
@@ -215,9 +223,9 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.104/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.200/PortableRuntimeIdentifierGraph.json"
         },
-        "net9.0-maccatalyst26.0": {
+        "net9.0-maccatalyst26.2": {
           "targetAlias": "net9.0-maccatalyst",
           "dependencies": {
             "CommunityToolkit.Mvvm": {
@@ -246,6 +254,10 @@
               "version": "[9.0.14, )",
               "autoReferenced": true
             },
+            "Plugin.Maui.Biometric": {
+              "target": "Package",
+              "version": "[0.0.5, )"
+            },
             "ZXing.Net.Maui.Controls": {
               "target": "Package",
               "version": "[0.6.0, )"
@@ -269,20 +281,16 @@
               "version": "[9.0.14, 9.0.14]"
             },
             {
-              "name": "Microsoft.MacCatalyst.Ref.net9.0_26.0",
-              "version": "[26.0.9769, 26.0.9769]"
+              "name": "Microsoft.MacCatalyst.Ref.net9.0_26.2",
+              "version": "[26.2.9000, 26.2.9000]"
             },
             {
-              "name": "Microsoft.MacCatalyst.Runtime.maccatalyst-arm64.net9.0_26.0",
-              "version": "[26.0.9769, 26.0.9769]"
-            },
-            {
-              "name": "Microsoft.MacCatalyst.Runtime.maccatalyst-x64.net9.0_26.0",
-              "version": "[26.0.9769, 26.0.9769]"
+              "name": "Microsoft.MacCatalyst.Runtime.maccatalyst-x64.net9.0_26.2",
+              "version": "[26.2.9000, 26.2.9000]"
             },
             {
               "name": "Microsoft.NETCore.App.Ref",
-              "version": "[9.0.11, 9.0.11]"
+              "version": "[9.0.14, 9.0.14]"
             },
             {
               "name": "Microsoft.WindowsDesktop.App.Ref",
@@ -297,7 +305,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.104/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.200/PortableRuntimeIdentifierGraph.json"
         }
       },
       "runtimes": {
@@ -308,9 +316,6 @@
           "#import": []
         },
         "iossimulator-x64": {
-          "#import": []
-        },
-        "maccatalyst-arm64": {
           "#import": []
         },
         "maccatalyst-x64": {

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:PApp"
              x:Class="PApp.Views.AdminView"
              Title="Admin">
 
@@ -38,17 +39,47 @@
                            FontAttributes="Bold" />
 
                     <Entry Placeholder="Name"
-                           Text="{Binding Name}" />
+                           Text="{Binding Name}"
+                           TextColor="Black"/>
 
                     <Entry Placeholder="Username"
-                           Text="{Binding Username}" />
+                           Text="{Binding Username}"
+                           TextColor="Black"/>
 
                     <Entry Placeholder="Password"
                            Text="{Binding Password}"
-                           IsPassword="True" />
+                           IsPassword="True" 
+                           TextColor="Black"/>
 
                     <Entry Placeholder="Role (admin/faculty/student)"
-                           Text="{Binding Role}" />
+                           Text="{Binding Role}"
+                           TextColor="Black"/>
+
+                    <!-- Photo picker - only visible when role is student -->
+                    <VerticalStackLayout IsVisible="{Binding IsStudentRole}" Spacing="10" Margin="0,10,0,0">
+                        <Label Text="Student Photo (required)"
+                               FontAttributes="Bold"
+                               TextColor="{Binding HasPhoto, Converter={StaticResource BoolToColorConverter}, ConverterParameter=RedIfFalse}" />
+
+                        <Button Text="Pick Photo from Gallery"
+                                Command="{Binding PickStudentPhotoCommand}"
+                                BackgroundColor="#FF9800"
+                                TextColor="White" />
+
+                        <Image Source="{Binding PhotoPreview}"
+                               HeightRequest="150"
+                               WidthRequest="150"
+                               IsVisible="{Binding HasPhoto}"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Center"
+                               Margin="0,10,0,0" />
+
+                        <Label Text="Please select a photo for the student"
+                               TextColor="Red"
+                               FontSize="12"
+                               IsVisible="{Binding HasPhoto, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Inverted}"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
 
                     <Label Text="{Binding ErrorMessage}"
                            TextColor="Red"
@@ -91,89 +122,87 @@
             </Frame>
 
             <!-- Logs Card -->
-            <!-- Logs Card -->
             <Frame Padding="16"
-       CornerRadius="16"
-       HasShadow="True"
-       BorderColor="#EEEEEE">
+                   CornerRadius="16"
+                   HasShadow="True"
+                   BorderColor="#EEEEEE">
                 <VerticalStackLayout Spacing="8">
 
                     <!-- Header row for logs -->
                     <Grid ColumnDefinitions="*,Auto"
-              VerticalOptions="Center">
+                          VerticalOptions="Center">
                         <Label Text="Activity Logs"
                                TextColor="Black"
-                   FontSize="18"
-                   FontAttributes="Bold"
-                   Grid.Column="0" />
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               Grid.Column="0" />
 
                         <Button Text="Refresh"
-                    Command="{Binding LoadLogsCommand}"
-                    BackgroundColor="#2196F3"
-                    TextColor="White"
-                    FontSize="12"
-                    Padding="8,4"
-                    Grid.Column="1" />
+                                Command="{Binding LoadLogsCommand}"
+                                BackgroundColor="#2196F3"
+                                TextColor="White"
+                                FontSize="12"
+                                Padding="8,4"
+                                Grid.Column="1" />
                     </Grid>
 
                     <!-- Simple filter: Limit -->
                     <HorizontalStackLayout Spacing="8">
                         <Label Text="Limit:"
                                TextColor="Black"
-                   VerticalOptions="Center" />
+                               VerticalOptions="Center" />
                         <Entry Text="{Binding Limit}"
                                TextColor="Black"
-                   Keyboard="Numeric"
-                   WidthRequest="80" />
+                               Keyboard="Numeric"
+                               WidthRequest="80" />
 
-
-            <Entry Placeholder="User Id"
-                   Text="{Binding FilterUserId}"
-                   TextColor="Black"
-                   Keyboard="Numeric"
-                   WidthRequest="80" />
+                        <Entry Placeholder="User Id"
+                               Text="{Binding FilterUserId}"
+                               TextColor="Black"
+                               Keyboard="Numeric"
+                               WidthRequest="80" />
 
                         <Entry Placeholder="Action"
-                   Text="{Binding FilterAction}"
-                   TextColor="Black"
-                   WidthRequest="120" />
+                               Text="{Binding FilterAction}"
+                               TextColor="Black"
+                               WidthRequest="120" />
                     </HorizontalStackLayout>
 
                     <Label Text="{Binding StatusMessage}"
-               FontSize="12"
-               TextColor="Gray" />
+                           FontSize="12"
+                           TextColor="Gray" />
 
                     <CollectionView ItemsSource="{Binding Logs}"
-                        Margin="0,8,0,0">
+                                    Margin="0,8,0,0">
                         <CollectionView.ItemTemplate>
                             <DataTemplate>
                                 <Frame Padding="8"
-                           Margin="0,4"
-                           CornerRadius="10"
-                           HasShadow="False"
-                           BorderColor="#DDDDDD">
+                                       Margin="0,4"
+                                       CornerRadius="10"
+                                       HasShadow="False"
+                                       BorderColor="#DDDDDD">
                                     <VerticalStackLayout Spacing="2">
                                         <Label Text="{Binding Action}"
-                                   FontAttributes="Bold"
-                                   FontSize="14" />
+                                               FontAttributes="Bold"
+                                               FontSize="14" />
 
                                         <Label Text="{Binding Info}"
-                                   FontSize="13"
-                                   TextColor="DimGray" />
+                                               FontSize="13"
+                                               TextColor="DimGray" />
 
                                         <HorizontalStackLayout Spacing="10">
                                             <Label Text="{Binding Timestamp}"
-                                       FontSize="11"
-                                       TextColor="Gray" />
+                                                   FontSize="11"
+                                                   TextColor="Gray" />
                                             <Label Text="User:"
-                                       FontSize="11"
-                                       TextColor="Gray" />
+                                                   FontSize="11"
+                                                   TextColor="Gray" />
                                             <Label Text="{Binding UserId}"
-                                       FontSize="11"
-                                       TextColor="Gray" />
+                                                   FontSize="11"
+                                                   TextColor="Gray" />
                                             <Label Text="{Binding Success}"
-                                       FontSize="11"
-                                       TextColor="Gray" />
+                                                   FontSize="11"
+                                                   TextColor="Gray" />
                                         </HorizontalStackLayout>
                                     </VerticalStackLayout>
                                 </Frame>
@@ -182,7 +211,6 @@
                     </CollectionView>
                 </VerticalStackLayout>
             </Frame>
-
 
         </VerticalStackLayout>
     </ScrollView>

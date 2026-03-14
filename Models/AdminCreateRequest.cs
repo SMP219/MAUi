@@ -14,4 +14,13 @@ namespace PApp.Models
         public string roll { set; get; }
         public string username { set; get; }
     }
+
+    public class AdminCreateRequestStudent
+    {
+        public string name { get; set; }
+        public string password { get; set; }
+        public string role { get; set; } = "student"; // fixed, no need to send
+        public string username { get; set; }
+        public string roll { get; set; } // required for student
+    }
 }

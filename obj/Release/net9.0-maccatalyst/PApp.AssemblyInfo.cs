@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+88481b3ff1be113fa925acb24b1cbb37a902287d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+2157155cc6ddb9a37d65c5eb3f1cfe5ef33a0d5f")]
 [assembly: System.Reflection.AssemblyProductAttribute("PApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

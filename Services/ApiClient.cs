@@ -20,6 +20,8 @@ namespace PApp.Services
         Task<TResponse?> PostAsync<TResponse>(string path, string? bearerToken = null);
 
         Task<TResponse?> PostAsync<TRequest, TResponse>(string path, TRequest body, string? bearerToken);
+
+        Task<TResponse?> PostMultipartAsync<TResponse>(string path, MultipartFormDataContent content, string? bearerToken = null);
     }
 
     public class ApiClient : IApiClient
@@ -101,6 +103,28 @@ namespace PApp.Services
             var response = await _httpClient.SendAsync(request);
             if (!response.IsSuccessStatusCode)
                 return default;
+
+            return await response.Content.ReadFromJsonAsync<TResponse>();
+        }
+
+        public async Task<TResponse?> PostMultipartAsync<TResponse>(string path, MultipartFormDataContent content, string? bearerToken = null)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Post, path)
+            {
+                Content = content
+            };
+
+            if (!string.IsNullOrEmpty(bearerToken))
+            {
+                request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", bearerToken);
+            }
+
+            var response = await _httpClient.SendAsync(request);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                return default;
+            }
 
             return await response.Content.ReadFromJsonAsync<TResponse>();
         }

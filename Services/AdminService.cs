@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -52,6 +53,46 @@ namespace PApp.Services
                     bearerToken: token
                 );
 
+        }
+
+        public async Task<AdminCreateResponse?> CreateStudentWithPhotoAsync(string name, string password, string username, string roll, FileResult photo)
+        {
+            var token = await SecureStorage.GetAsync("auth_token");
+            if (string.IsNullOrEmpty(token))
+                throw new InvalidOperationException("No auth token. Please log in again.");
+
+            if (photo == null)
+                throw new ArgumentNullException(nameof(photo), "Photo is required for students");
+
+            // Build the request object (for consistency, even though we send multipart)
+            var studentBody = new AdminCreateRequestStudent
+            {
+                name = name,
+                password = password,
+                username = username,
+                roll = roll
+            };
+
+            using var content = new MultipartFormDataContent();
+
+            // Add form fields
+            content.Add(new StringContent(studentBody.name), "name");
+            content.Add(new StringContent(studentBody.password), "password");
+            content.Add(new StringContent(studentBody.role), "role");
+            content.Add(new StringContent(studentBody.username), "username");
+            content.Add(new StringContent(studentBody.roll), "roll");
+
+            // Add photo file
+            var stream = await photo.OpenReadAsync();
+            var fileContent = new StreamContent(stream);
+            fileContent.Headers.ContentType = new MediaTypeHeaderValue("image/jpeg");
+            content.Add(fileContent, "photo", photo.FileName ?? "student_photo.jpg");
+
+            return await _apiClient.PostMultipartAsync<AdminCreateResponse>(
+                "admin/create-user",
+                content,
+                token
+            );
         }
 
         public async Task<AdminDisplayLog?> GetLogsAsync(

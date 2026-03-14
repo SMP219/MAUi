@@ -27,7 +27,7 @@ namespace PApp
             builder.Services.AddTransient<AdminViewModel>();
             builder.Services.AddHttpClient<IApiClient, ApiClient>(client =>
             {
-                client.BaseAddress = new Uri("https://smp21.pythonanywhere.com/");
+                client.BaseAddress = new Uri("http://10.153.134.165:5000");
             });
             builder.Services.AddSingleton<LoginService>();
             builder.Services.AddSingleton<FacultyService>();

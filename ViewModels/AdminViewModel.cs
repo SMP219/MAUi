@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using PApp.Models;
+using Microsoft.Maui.Media; // for MediaPicker
 
 namespace PApp.ViewModels
 {
@@ -58,8 +59,32 @@ namespace PApp.ViewModels
         private double _longitude;
 
         [ObservableProperty]
-        private ObservableCollection<AdminLog> _logs
-            = new ObservableCollection<AdminLog>();
+        private ObservableCollection<AdminLog> _logs = new ObservableCollection<AdminLog>();
+
+        // New photo-related properties
+        [ObservableProperty]
+        private FileResult? studentPhoto;
+
+        [ObservableProperty]
+        private ImageSource? photoPreview;
+
+        [ObservableProperty]
+        private bool isStudentRole;
+
+        [ObservableProperty]
+        private bool hasPhoto;
+
+        // Role change handler (auto-update visibility)
+        partial void OnRoleChanged(string? value)
+        {
+            IsStudentRole = string.Equals(value, "student", StringComparison.OrdinalIgnoreCase);
+            if (!IsStudentRole)
+            {
+                StudentPhoto = null;
+                PhotoPreview = null;
+                HasPhoto = false;
+            }
+        }
 
         [RelayCommand]
         public async Task CreateUser()
@@ -69,31 +94,82 @@ namespace PApp.ViewModels
                 ErrorMessage = "Username and password cannot be empty.";
                 return;
             }
+
+            if (IsStudentRole && !HasPhoto)
+            {
+                ErrorMessage = "Photo is required for students.";
+                return;
+            }
+
             try
             {
-                var response = await _adminService.CreateUserAsync(Name , Password , Role , Username);
+                AdminCreateResponse? response;
+
+                if (IsStudentRole && HasPhoto)
+                {
+                    // Call multipart method in service
+                    response = await _adminService.CreateStudentWithPhotoAsync(Name , Password , Username , Username , StudentPhoto);
+                }
+                else
+                {
+                    // Use existing JSON method
+                    response = await _adminService.CreateUserAsync(Name, Password, Role, Username);
+                }
 
                 if (response == null)
                 {
-                    ErrorMessage = "User Creation Failed ";
+                    ErrorMessage = "User Creation Failed";
                     return;
                 }
 
+                // Clear fields on success
                 Username = string.Empty;
                 Password = string.Empty;
+                StudentPhoto = null;
+                PhotoPreview = null;
+                HasPhoto = false;
 
-                ErrorMessage = response.message + "with user id" + response.user_id;
-            } 
+                ErrorMessage = $"{response.message} with user id {response.user_id}";
+                if (IsStudentRole)
+                    ErrorMessage += " (face enrolled)";
+            }
             catch (Exception ex)
             {
                 ErrorMessage = $"Error: {ex.Message}";
             }
+        }
 
+        [RelayCommand]
+        private async Task PickStudentPhoto()
+        {
+            if (!IsStudentRole) return;
+
+            try
+            {
+                var result = await MediaPicker.Default.PickPhotoAsync(new MediaPickerOptions
+                {
+                    Title = "Select Student Photo from Gallery"
+                });
+
+                if (result != null)
+                {
+                    StudentPhoto = result;
+                    HasPhoto = true;
+
+                    var stream = await result.OpenReadAsync();
+                    PhotoPreview = ImageSource.FromStream(() => stream);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage = $"Failed to pick photo: {ex.Message}";
+            }
         }
 
         [RelayCommand]
         public async Task LoadLogs()
         {
+            // Your existing code - unchanged
             try
             {
                 StatusMessage = "Loading logs...";
@@ -127,6 +203,7 @@ namespace PApp.ViewModels
         [RelayCommand]
         public async Task SetLocationAsync()
         {
+            // Your existing code - unchanged
             try
             {
                 StatusMessage = "Updating location...";
@@ -150,12 +227,9 @@ namespace PApp.ViewModels
         [RelayCommand]
         public async Task Logout()
         {
-            // Remove stored auth token (and anything else you want to clear)
+            // Your existing code - unchanged
             SecureStorage.Remove("auth_token");
-
-            // TODO: adjust this route to your actual login/main page route
             await Shell.Current.GoToAsync("LoginPage");
         }
-
     }
 }

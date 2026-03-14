@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "qgohPiJVR8Q=",
+  "dgSpecHash": "40qZFLVFOBQ=",
   "success": true,
   "projectFilePath": "D:\\vspros\\PApp\\PApp\\PApp.csproj",
   "expectedPackageFiles": [
@@ -29,6 +29,7 @@
     "C:\\Users\\parak\\.nuget\\packages\\microsoft.maui.graphics\\9.0.111\\microsoft.maui.graphics.9.0.111.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\microsoft.maui.resizetizer\\9.0.111\\microsoft.maui.resizetizer.9.0.111.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\microsoft.net.illink.tasks\\9.0.14\\microsoft.net.illink.tasks.9.0.14.nupkg.sha512",
+    "C:\\Users\\parak\\.nuget\\packages\\plugin.maui.biometric\\0.0.5\\plugin.maui.biometric.0.0.5.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\system.diagnostics.diagnosticsource\\10.0.0\\system.diagnostics.diagnosticsource.10.0.0.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\xamarin.android.glide\\4.16.0.12\\xamarin.android.glide.4.16.0.12.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\xamarin.android.glide.annotations\\4.16.0.12\\xamarin.android.glide.annotations.4.16.0.12.nupkg.sha512",
@@ -43,6 +44,7 @@
     "C:\\Users\\parak\\.nuget\\packages\\xamarin.androidx.appcompat.appcompatresources\\1.7.0.6\\xamarin.androidx.appcompat.appcompatresources.1.7.0.6.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\xamarin.androidx.arch.core.common\\2.2.0.16\\xamarin.androidx.arch.core.common.2.2.0.16.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\xamarin.androidx.arch.core.runtime\\2.2.0.16\\xamarin.androidx.arch.core.runtime.2.2.0.16.nupkg.sha512",
+    "C:\\Users\\parak\\.nuget\\packages\\xamarin.androidx.biometric\\1.1.0.27\\xamarin.androidx.biometric.1.1.0.27.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\xamarin.androidx.browser\\1.8.0.9\\xamarin.androidx.browser.1.8.0.9.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\xamarin.androidx.camera.camera2\\1.4.1.1\\xamarin.androidx.camera.camera2.1.4.1.1.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\xamarin.androidx.camera.core\\1.4.1.1\\xamarin.androidx.camera.core.1.4.1.1.nupkg.sha512",
@@ -133,20 +135,19 @@
     "C:\\Users\\parak\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\9.0.14\\microsoft.windowsdesktop.app.ref.9.0.14.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\microsoft.android.runtime.35.android-arm64\\35.0.105\\microsoft.android.runtime.35.android-arm64.35.0.105.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\microsoft.android.runtime.35.android-x64\\35.0.105\\microsoft.android.runtime.35.android-x64.35.0.105.nupkg.sha512",
-    "C:\\Users\\parak\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.11\\microsoft.netcore.app.ref.9.0.11.nupkg.sha512",
+    "C:\\Users\\parak\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.14\\microsoft.netcore.app.ref.9.0.14.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\microsoft.android.ref.35\\35.0.105\\microsoft.android.ref.35.35.0.105.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\9.0.14\\microsoft.aspnetcore.app.ref.9.0.14.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\9.0.14\\microsoft.windowsdesktop.app.ref.9.0.14.nupkg.sha512",
-    "C:\\Users\\parak\\.nuget\\packages\\microsoft.ios.runtime.iossimulator-x64.net9.0_26.0\\26.0.9769\\microsoft.ios.runtime.iossimulator-x64.net9.0_26.0.26.0.9769.nupkg.sha512",
-    "C:\\Users\\parak\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.11\\microsoft.netcore.app.ref.9.0.11.nupkg.sha512",
-    "C:\\Users\\parak\\.nuget\\packages\\microsoft.ios.ref.net9.0_26.0\\26.0.9769\\microsoft.ios.ref.net9.0_26.0.26.0.9769.nupkg.sha512",
+    "C:\\Users\\parak\\.nuget\\packages\\microsoft.ios.runtime.iossimulator-x64.net9.0_26.2\\26.2.9000\\microsoft.ios.runtime.iossimulator-x64.net9.0_26.2.26.2.9000.nupkg.sha512",
+    "C:\\Users\\parak\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.14\\microsoft.netcore.app.ref.9.0.14.nupkg.sha512",
+    "C:\\Users\\parak\\.nuget\\packages\\microsoft.ios.ref.net9.0_26.2\\26.2.9000\\microsoft.ios.ref.net9.0_26.2.26.2.9000.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\9.0.14\\microsoft.aspnetcore.app.ref.9.0.14.nupkg.sha512",
-    "C:\\Users\\parak\\.nuget\\packages\\microsoft.maccatalyst.runtime.maccatalyst-arm64.net9.0_26.0\\26.0.9769\\microsoft.maccatalyst.runtime.maccatalyst-arm64.net9.0_26.0.26.0.9769.nupkg.sha512",
-    "C:\\Users\\parak\\.nuget\\packages\\microsoft.maccatalyst.runtime.maccatalyst-x64.net9.0_26.0\\26.0.9769\\microsoft.maccatalyst.runtime.maccatalyst-x64.net9.0_26.0.26.0.9769.nupkg.sha512",
+    "C:\\Users\\parak\\.nuget\\packages\\microsoft.maccatalyst.runtime.maccatalyst-x64.net9.0_26.2\\26.2.9000\\microsoft.maccatalyst.runtime.maccatalyst-x64.net9.0_26.2.26.2.9000.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\9.0.14\\microsoft.windowsdesktop.app.ref.9.0.14.nupkg.sha512",
-    "C:\\Users\\parak\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.11\\microsoft.netcore.app.ref.9.0.11.nupkg.sha512",
+    "C:\\Users\\parak\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.14\\microsoft.netcore.app.ref.9.0.14.nupkg.sha512",
     "C:\\Users\\parak\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\9.0.14\\microsoft.aspnetcore.app.ref.9.0.14.nupkg.sha512",
-    "C:\\Users\\parak\\.nuget\\packages\\microsoft.maccatalyst.ref.net9.0_26.0\\26.0.9769\\microsoft.maccatalyst.ref.net9.0_26.0.26.0.9769.nupkg.sha512"
+    "C:\\Users\\parak\\.nuget\\packages\\microsoft.maccatalyst.ref.net9.0_26.2\\26.2.9000\\microsoft.maccatalyst.ref.net9.0_26.2.26.2.9000.nupkg.sha512"
   ],
   "logs": []
 }
