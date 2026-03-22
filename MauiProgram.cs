@@ -25,9 +25,12 @@ namespace PApp
             builder.Services.AddTransient<StudentViewModel>();
             builder.Services.AddTransient<FacultyViewModel>();
             builder.Services.AddTransient<AdminViewModel>();
+            builder.Services.AddTransient<AttendanceSummaryViewModel>();
+            builder.Services.AddTransient<OutpassRequestViewModel>();
+            builder.Services.AddTransient<SecurityGateViewModel>();
             builder.Services.AddHttpClient<IApiClient, ApiClient>(client =>
             {
-                client.BaseAddress = new Uri("http://10.153.134.165:5000");
+                client.BaseAddress = new Uri("http://10.178.11.165:5000");
             });
             builder.Services.AddSingleton<LoginService>();
             builder.Services.AddSingleton<FacultyService>();

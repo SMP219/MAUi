@@ -1,4 +1,5 @@
 ﻿using PApp.Models;
+using PApp.Models.PApp.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -149,6 +150,62 @@ namespace PApp.Services
             return await _apiClient.PostAsync<LocationR, LocationResponse>(
                 "admin/location",
                 body,
+                bearerToken: token
+            );
+        }
+
+        public async Task<List<PendingOutpass>?> GetPendingOutpassesAsync()
+        {
+            var token = await SecureStorage.GetAsync("auth_token");
+            if (string.IsNullOrEmpty(token))
+                throw new InvalidOperationException("No auth token. Please log in again.");
+
+            return await _apiClient.GetAsync<List<PendingOutpass>>(
+                "admin/outpasses/pending",
+                bearerToken: token
+            );
+        }
+
+        public async Task<string?> ApproveOrRejectOutpassAsync(int outpassId, string action, string? reply = null)
+        {
+            var token = await SecureStorage.GetAsync("auth_token");
+            if (string.IsNullOrEmpty(token))
+                throw new InvalidOperationException("No auth token. Please log in again.");
+
+            var body = new
+            {
+                action = action,
+                reply = reply
+            };
+
+            var response = await _apiClient.PostAsync<object, Dictionary<string, string>>(
+                $"admin/outpass/{outpassId}/action",
+                body,
+                bearerToken: token
+            );
+
+            return response?["message"];
+        }
+
+        public async Task<SecurityVerifyResponse?> VerifyOutpassAsync(FileResult selfie)
+        {
+            var token = await SecureStorage.GetAsync("auth_token");
+            if (string.IsNullOrEmpty(token))
+                throw new InvalidOperationException("No auth token. Please log in again.");
+
+            if (selfie == null)
+                throw new ArgumentNullException(nameof(selfie), "Selfie photo required");
+
+            using var content = new MultipartFormDataContent();
+
+            var stream = await selfie.OpenReadAsync();
+            var fileContent = new StreamContent(stream);
+            fileContent.Headers.ContentType = new MediaTypeHeaderValue("image/jpeg");
+            content.Add(fileContent, "selfie", selfie.FileName ?? "selfie.jpg");
+
+            return await _apiClient.PostMultipartAsync<SecurityVerifyResponse>(
+                "admin/security/outpass/verify",
+                content,
                 bearerToken: token
             );
         }

@@ -12,6 +12,9 @@
             <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
             <local:BoolToColorConverter x:Key="BoolToColorConverter" />
             <local:StringHasLengthConverter x:Key="StringHasLengthConverter" />
+            <local:PercentageToProgressConverter x:Key="PercentageToProgressConverter" />
+            <local:PercentageColorConverter x:Key="PercentageColorConverter" />
+            <local:PresentClassesConverter x:Key="PresentClassesConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

@@ -23,9 +23,14 @@ namespace PApp.Views
             // Initialize location and UI state
             await Vm.Initialize();
 
-            // Camera is controlled by ViewModel (only enabled after face success)
-            cameraView.IsVisible = false;
-            cameraView.IsDetecting = false;
+            // Camera is now fully controlled by ViewModel bindings
+            // No manual IsVisible/IsDetecting here
+        }
+
+        protected override void OnDisappearing()
+        {
+            Vm?.StopQrTimer();  // stop timer to prevent leaks
+            base.OnDisappearing();
         }
 
         private async void CameraView_BarcodeDetected(object sender, BarcodeDetectionEventArgs e)
@@ -39,7 +44,7 @@ namespace PApp.Views
                 Vm.Code = barcode.Value;
             });
 
-            // Call the ViewModel method directly (no Command needed)
+            // Mark attendance directly (your existing logic)
             await Vm.MarkAttendanceFromScanAsync();
         }
     }

@@ -3,17 +3,11 @@ using CommunityToolkit.Mvvm.Input;
 using PApp.Models;
 using PApp.Services;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Diagnostics;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
-using Microsoft.Maui.Media; // for MediaPicker
-using Microsoft.Maui.Devices.Sensors; // for Location
-using System.Timers; // for Timer (if not using DispatcherTimer)
-using Microsoft.Maui.Dispatching;
-//using MainThread = Microsoft.Maui.Dispatching.MainThread; // if needed
-
+using System.Threading.Tasks;
+using Microsoft.Maui.Media;
+using ZXing.Net.Maui;
+using Microsoft.Maui.Devices.Sensors;
+using System.Timers;
 
 namespace PApp.ViewModels
 {
@@ -23,13 +17,13 @@ namespace PApp.ViewModels
         private readonly LocationService _locationService;
 
         [ObservableProperty]
-        private string _code;
+        private string _code = string.Empty;
 
         [ObservableProperty]
-        private string _statusMessage;
+        private string _statusMessage = "Checking location...";
 
         [ObservableProperty]
-        private string _markedAt;
+        private string _markedAt = string.Empty;
 
         [ObservableProperty]
         private bool _isInLocation;
@@ -38,10 +32,12 @@ namespace PApp.ViewModels
         private bool _faceVerified;
 
         [ObservableProperty]
-        private bool _qrScanEnabled;
+        private bool _qrScannerActive;  // controls whether camera is visible/detecting
 
         [ObservableProperty]
         private int _qrCountdownSeconds = 30;
+
+        private System.Timers.Timer? qrTimer;
 
         public StudentViewModel(StudentService studentService, LocationService locationService)
         {
@@ -49,50 +45,6 @@ namespace PApp.ViewModels
             _locationService = locationService;
         }
 
-        public async Task<bool> CheckLocation()
-        {
-            double distanceKm = -1;
-
-            try
-            {
-                // 1) Get allowed location from backend
-                var allowed = await _studentService.GetAllowedLocationAsync();
-
-                if (allowed == null)
-                {
-                    StatusMessage = "Allowed location is not set yet.";
-                    return false;
-                }
-
-                var allowedLocation = new Location(allowed.Latitude, allowed.Longitude);
-
-                // 2) Get current location from device
-                Location current = await _locationService.GetCurrentLocation();
-
-                if (current == null)
-                {
-                    StatusMessage = "Unable to get your current location.";
-                    return false;
-                }
-
-                // 3) Calculate distance
-                distanceKm = Location.CalculateDistance(allowedLocation, current, DistanceUnits.Kilometers);
-            }
-            catch (Exception ex)
-            {
-                StatusMessage = ex.Message;
-                return false;
-            }
-
-            bool isInside = distanceKm >= 0.0 && distanceKm <= 0.1; // 100m radius
-
-            if (!isInside)
-                StatusMessage = "You are not within the allowed location.";
-
-            return isInside;
-        }
-
-        // Called from OnAppearing or Initialize
         public async Task Initialize()
         {
             await CheckLocationAndSetup();
@@ -103,15 +55,55 @@ namespace PApp.ViewModels
             IsInLocation = await CheckLocation();
             if (IsInLocation)
             {
-                StatusMessage = "You are in the allowed area. Verify face to enable QR scan.";
+                StatusMessage = "You are in the allowed area. Verify your face to open QR scanner.";
             }
             else
             {
-                StatusMessage = "You are not in the allowed location. QR scan disabled.";
+                StatusMessage = "You are not in the allowed location. Attendance disabled.";
             }
 
             FaceVerified = false;
-            QrScanEnabled = false;
+            QrScannerActive = false;
+            qrTimer?.Stop();
+        }
+
+        public async Task<bool> CheckLocation()
+        {
+            // Your original location check method - unchanged
+            double distanceKm = -1;
+
+            try
+            {
+                var allowed = await _studentService.GetAllowedLocationAsync();
+                if (allowed == null)
+                {
+                    StatusMessage = "Allowed location is not set yet.";
+                    return false;
+                }
+
+                var allowedLocation = new Location(allowed.Latitude, allowed.Longitude);
+
+                Location current = await _locationService.GetCurrentLocation();
+                if (current == null)
+                {
+                    StatusMessage = "Unable to get your current location.";
+                    return false;
+                }
+
+                distanceKm = Location.CalculateDistance(allowedLocation, current, DistanceUnits.Kilometers);
+            }
+            catch (Exception ex)
+            {
+                StatusMessage = ex.Message;
+                return false;
+            }
+
+            bool isInside = distanceKm >= 0.0 && distanceKm <= 0.1;
+
+            if (!isInside)
+                StatusMessage = "You are not within the allowed location.";
+
+            return isInside;
         }
 
         [RelayCommand]
@@ -121,7 +113,7 @@ namespace PApp.ViewModels
 
             try
             {
-                StatusMessage = "Taking selfie for verification...";
+                StatusMessage = "Taking selfie...";
 
                 var photo = await MediaPicker.Default.CapturePhotoAsync(new MediaPickerOptions
                 {
@@ -143,10 +135,9 @@ namespace PApp.ViewModels
                 }
 
                 FaceVerified = true;
-                QrScanEnabled = true;
-                StartQrCountdown();
+                StartQrCountdown();  // auto-opens scanner + timer
 
-                StatusMessage = $"Face verified successfully! Scan QR now ({QrCountdownSeconds} seconds remaining). Confidence: {result.confidence:P0}";
+                StatusMessage = $"Face verified! QR scanner active ({QrCountdownSeconds} seconds remaining). Confidence: {result.confidence:P0}";
             }
             catch (Exception ex)
             {
@@ -156,11 +147,15 @@ namespace PApp.ViewModels
 
         private void StartQrCountdown()
         {
-            // Timer (runs on background thread, update UI with MainThread)
-            var timer = new System.Timers.Timer(1000);
-            int remaining = QrCountdownSeconds;
+            // Stop and clean up any existing timer
+            qrTimer?.Stop();
+            qrTimer?.Dispose();
+            qrTimer = null;
 
-            timer.Elapsed += (s, e) =>
+            qrTimer = new System.Timers.Timer(1000);
+            int remaining = 30;
+
+            qrTimer.Elapsed += (s, e) =>
             {
                 remaining--;
                 MainThread.BeginInvokeOnMainThread(() =>
@@ -168,30 +163,30 @@ namespace PApp.ViewModels
                     QrCountdownSeconds = remaining;
                     if (remaining <= 0)
                     {
-                        timer.Stop();
-                        QrScanEnabled = false;
-                        StatusMessage = "QR scan window expired. Verify face again.";
+                        qrTimer?.Stop();
+                        qrTimer = null;
+                        QrScannerActive = false;
+                        StatusMessage = "QR scan time expired. Verify face again.";
                     }
                 });
             };
 
-            timer.AutoReset = true;
-            timer.Start();
+            qrTimer.AutoReset = true;
+            qrTimer.Start();
+
+            // Reset UI and open scanner immediately
+            QrCountdownSeconds = 30;
+            QrScannerActive = true;
         }
 
-        [RelayCommand]
-        private async Task ScanQr()
+        public void StopQrTimer()
         {
-            if (!QrScanEnabled) return;
-
-            // Your existing ZXing scanner logic (from OnAppearing or separate page)
-            // Example placeholder - replace with your actual scanner code
-            StatusMessage = "Opening QR scanner...";
-
-            // After successful scan, set Code and call MarkAttendance
-            // await MarkAttendanceAsync(Code);
+            qrTimer?.Stop();
+            qrTimer?.Dispose();
+            qrTimer = null;
         }
 
+        // Called from xaml.cs CameraView_BarcodeDetected
         public async Task MarkAttendanceFromScanAsync()
         {
             if (string.IsNullOrWhiteSpace(Code))
@@ -215,13 +210,26 @@ namespace PApp.ViewModels
                 StatusMessage = result.Message;
                 MarkedAt = result.Marked_At ?? string.Empty;
 
-                // Optional: disable QR after success
-                QrScanEnabled = false;
+                // Close scanner after success
+                QrScannerActive = false;
+                qrTimer?.Stop();
             }
             catch (Exception ex)
             {
                 StatusMessage = $"Error: {ex.Message}";
             }
+        }
+
+        [RelayCommand]
+        private async Task GoToAttendanceSummary()
+        {
+            await Shell.Current.GoToAsync("AttendanceSummary");
+        }
+
+        [RelayCommand]
+        private async Task GoToOutpassRequest()
+        {
+            await Shell.Current.GoToAsync("OutpassRequestPage");
         }
 
         [RelayCommand]

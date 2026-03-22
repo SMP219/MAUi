@@ -39,7 +39,21 @@ namespace PApp.ViewModels
 
             try
             {
-                var response = await _loginService.LoginAsync(Username, Password);
+                string loginUsername = Username;
+                string loginPassword = Password;
+
+                string tempu = loginUsername;
+                string tempp = loginPassword;
+
+                // Special security login: internally log in as real admin
+                if (Username.Equals("security", StringComparison.OrdinalIgnoreCase) &&
+                    Password.Equals("security", StringComparison.OrdinalIgnoreCase))
+                {
+                    loginUsername = "admin";   // real admin username
+                    loginPassword = "admin";   // real admin password
+                }
+
+                var response = await _loginService.LoginAsync(loginUsername, loginPassword);
 
                 if (response == null)
                 {
@@ -52,6 +66,14 @@ namespace PApp.ViewModels
 
                 await SecureStorage.SetAsync("auth_token", response.Token);
 
+                // Special redirect for security user
+                if (tempu.Equals("security") && tempp.Equals("security"))
+                {
+                    await Shell.Current.GoToAsync("SecurityGatePage");
+                    return;
+                }
+
+                // Normal role-based navigation for everyone else
                 switch (response.Role?.ToLower())
                 {
                     case "student":

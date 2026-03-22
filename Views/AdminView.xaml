@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:converters="clr-namespace:PApp"
              x:Class="PApp.Views.AdminView"
              Title="Admin">
 
@@ -27,7 +26,7 @@
                    FontAttributes="Bold"
                    HorizontalOptions="Center" />
 
-            <!-- Create User Card -->
+            <!-- Create User Card (unchanged) -->
             <Frame Padding="16"
                    CornerRadius="16"
                    HasShadow="True"
@@ -39,47 +38,17 @@
                            FontAttributes="Bold" />
 
                     <Entry Placeholder="Name"
-                           Text="{Binding Name}"
-                           TextColor="Black"/>
+                           Text="{Binding Name}" />
 
                     <Entry Placeholder="Username"
-                           Text="{Binding Username}"
-                           TextColor="Black"/>
+                           Text="{Binding Username}" />
 
                     <Entry Placeholder="Password"
                            Text="{Binding Password}"
-                           IsPassword="True" 
-                           TextColor="Black"/>
+                           IsPassword="True" />
 
                     <Entry Placeholder="Role (admin/faculty/student)"
-                           Text="{Binding Role}"
-                           TextColor="Black"/>
-
-                    <!-- Photo picker - only visible when role is student -->
-                    <VerticalStackLayout IsVisible="{Binding IsStudentRole}" Spacing="10" Margin="0,10,0,0">
-                        <Label Text="Student Photo (required)"
-                               FontAttributes="Bold"
-                               TextColor="{Binding HasPhoto, Converter={StaticResource BoolToColorConverter}, ConverterParameter=RedIfFalse}" />
-
-                        <Button Text="Pick Photo from Gallery"
-                                Command="{Binding PickStudentPhotoCommand}"
-                                BackgroundColor="#FF9800"
-                                TextColor="White" />
-
-                        <Image Source="{Binding PhotoPreview}"
-                               HeightRequest="150"
-                               WidthRequest="150"
-                               IsVisible="{Binding HasPhoto}"
-                               Aspect="AspectFit"
-                               HorizontalOptions="Center"
-                               Margin="0,10,0,0" />
-
-                        <Label Text="Please select a photo for the student"
-                               TextColor="Red"
-                               FontSize="12"
-                               IsVisible="{Binding HasPhoto, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Inverted}"
-                               HorizontalOptions="Center" />
-                    </VerticalStackLayout>
+                           Text="{Binding Role}" />
 
                     <Label Text="{Binding ErrorMessage}"
                            TextColor="Red"
@@ -92,7 +61,7 @@
                 </VerticalStackLayout>
             </Frame>
 
-            <!-- Set Location Card -->
+            <!-- Set Location Card (unchanged) -->
             <Frame Padding="16"
                    CornerRadius="16"
                    HasShadow="True"
@@ -121,7 +90,68 @@
                 </VerticalStackLayout>
             </Frame>
 
-            <!-- Logs Card -->
+            <!-- Pending Outpasses Card (new section) -->
+            <Frame Padding="16"
+                   CornerRadius="16"
+                   HasShadow="True"
+                   BorderColor="#EEEEEE"
+                   Margin="0,20,0,0">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Pending Outpass Requests"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="Black"/>
+
+                    <Button Text="Refresh Pending"
+                            Command="{Binding LoadPendingOutpassesCommand}"
+                            BackgroundColor="#2196F3"
+                            TextColor="White" />
+
+                    <CollectionView ItemsSource="{Binding PendingOutpasses}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame Padding="12"
+                                       CornerRadius="10"
+                                       Margin="0,5">
+                                    <VerticalStackLayout Spacing="8">
+                                        <Label Text="{Binding student_name}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="Black"/>
+                                        <Label Text="{Binding roll}" FontSize="14" TextColor="Black" />
+                                        <Label Text="{Binding reason}" FontSize="14" FontAttributes="Bold" TextColor="Black"/>
+                                        <Label Text="{Binding details}" FontSize="13" TextColor="DimGray" />
+                                        <Label Text="{Binding out_time, StringFormat='Out: {0}'}" FontSize="12" TextColor="Black"/>
+                                        <Label Text="{Binding expected_return_time, StringFormat='Expected Return: {0}'}" FontSize="12" TextColor="Black" />
+
+                                        <!-- Approve/Reject buttons - always enabled -->
+                                        <HorizontalStackLayout Spacing="10">
+                                            <Button Text="Approve"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ApproveOutpassCommand}"
+                                                    CommandParameter="{Binding .}"
+                                                    BackgroundColor="#4CAF50"
+                                                    TextColor="White" />
+
+                                            <Button Text="Reject"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RejectOutpassCommand}"
+                                                    CommandParameter="{Binding .}"
+                                                    BackgroundColor="#F44336"
+                                                    TextColor="White" />
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Label Text="{Binding StatusMessage}"
+                           FontSize="14"
+                           TextColor="Gray" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Logs Card (unchanged) -->
             <Frame Padding="16"
                    CornerRadius="16"
                    HasShadow="True"

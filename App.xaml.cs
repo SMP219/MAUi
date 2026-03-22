@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using PApp.Models;
 using System.Globalization;
 
 namespace PApp
@@ -54,6 +55,42 @@ namespace PApp
         {
             throw new NotImplementedException();
         }
+    }
+
+    public class PercentageToProgressConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            return (double)value / 100.0;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotImplementedException();
+    }
+
+    public class PercentageColorConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            double percent = (double)value;
+            if (percent >= 75) return Colors.Green;
+            if (percent >= 60) return Colors.Orange;
+            return Colors.Red;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotImplementedException();
+    }
+
+    public class PresentClassesConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            // Assumes value is FacultyAttendance object
+            var item = value as FacultyAttendance;
+            if (item == null) return string.Empty;
+            return $"{item.present_classes}/{item.total_classes}";
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotImplementedException();
     }
 
 }

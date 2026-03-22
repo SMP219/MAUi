@@ -69,5 +69,30 @@ namespace PApp.Services
                 token
             );
         }
+
+        public async Task<AttendanceSummaryResponse?> GetAttendanceSummaryAsync()
+        {
+            var token = await SecureStorage.GetAsync("auth_token");
+            if (string.IsNullOrEmpty(token))
+                throw new InvalidOperationException("No auth token. Please log in again.");
+
+            return await _apiClient.GetAsync<AttendanceSummaryResponse>(
+                "student/attendance/summary",
+                bearerToken: token
+            );
+        }
+
+        public async Task<OutpassResponse?> RequestOutpassAsync(OutpassRequest request)
+        {
+            var token = await SecureStorage.GetAsync("auth_token");
+            if (string.IsNullOrEmpty(token))
+                throw new InvalidOperationException("No auth token. Please log in again.");
+
+            return await _apiClient.PostAsync<OutpassRequest, OutpassResponse>(
+                "student/outpass/request",
+                request,
+                bearerToken: token
+            );
+        }
     }
 }

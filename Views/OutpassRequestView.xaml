@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PApp.Views.OutpassRequestView"
+             Title="Request Outpass">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <Label Text="Request Outpass"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="{Binding ErrorMessage}"
+                   TextColor="Red"
+                   FontSize="14" />
+
+            <Label Text="{Binding SuccessMessage}"
+                   TextColor="Green"
+                   FontSize="14" />
+
+            <Label Text="Reason" FontAttributes="Bold" />
+            <Entry Placeholder="e.g. Medical, Family, Personal"
+                   Text="{Binding Reason}" />
+
+            <Label Text="Details" FontAttributes="Bold" />
+            <Editor Placeholder="Additional information (optional)"
+                    Text="{Binding Details}"
+                    HeightRequest="100" />
+
+            <Label Text="Out Time" FontAttributes="Bold" />
+            <DatePicker Date="{Binding OutTime}" />
+
+            <Label Text="Expected Return Time" FontAttributes="Bold" />
+            <DatePicker Date="{Binding ExpectedReturnTime}" />
+
+            <Button Text="Submit Request"
+                    Command="{Binding SubmitOutpassCommand}"
+                    BackgroundColor="#4CAF50"
+                    TextColor="White"
+                    Padding="20" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

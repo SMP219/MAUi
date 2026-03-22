@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PApp.Views.SecurityGateView"
+             Title="Security Gate">
+
+    <!-- Add Logout in ToolbarItems -->
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Logout"
+                     Priority="0"
+                     Order="Primary"
+                     Command="{Binding LogoutCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <!-- Hide Shell back button (optional, but good for security page) -->
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" IsEnabled="False" />
+    </Shell.BackButtonBehavior>
+
+    <VerticalStackLayout Spacing="30" Padding="30" VerticalOptions="CenterAndExpand">
+
+        <Label Text="Security Gate - Face Verification"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Label Text="Tap to scan student's face for exit/return"
+               FontSize="16"
+               HorizontalOptions="Center"
+               TextColor="Gray"
+               HorizontalTextAlignment="Center" />
+
+        <Button Text="Scan Student Face"
+                Command="{Binding ScanStudentFaceCommand}"
+                BackgroundColor="#F44336"
+                TextColor="White"
+                CornerRadius="15"
+                Padding="40"
+                FontSize="20"
+                HorizontalOptions="Center" />
+
+        <Label Text="{Binding StatusMessage}"
+               FontSize="18"
+               HorizontalOptions="Center"
+               TextColor="{Binding IsSuccess, Converter={StaticResource BoolToColorConverter}, ConverterParameter=GreenIfTrue}"
+               HorizontalTextAlignment="Center"
+               Margin="0,20,0,0" />
+
+    </VerticalStackLayout>
+</ContentPage>

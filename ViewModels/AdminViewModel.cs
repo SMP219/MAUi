@@ -74,6 +74,9 @@ namespace PApp.ViewModels
         [ObservableProperty]
         private bool hasPhoto;
 
+        [ObservableProperty]
+        private ObservableCollection<PendingOutpass> pendingOutpasses = new();
+
         // Role change handler (auto-update visibility)
         partial void OnRoleChanged(string? value)
         {
@@ -217,6 +220,61 @@ namespace PApp.ViewModels
                 }
 
                 StatusMessage = $"Location set to ({result.Latitude}, {result.Longitude}) at {result.UpdatedAt}.";
+            }
+            catch (Exception ex)
+            {
+                StatusMessage = $"Error: {ex.Message}";
+            }
+        }
+
+
+        [RelayCommand]
+        private async Task LoadPendingOutpasses()
+        {
+            try
+            {
+                var result = await _adminService.GetPendingOutpassesAsync();
+                if (result == null)
+                {
+                    StatusMessage = "Failed to load pending outpasses.";
+                    return;
+                }
+
+                PendingOutpasses.Clear();
+                foreach (var p in result)
+                    PendingOutpasses.Add(p);
+
+                StatusMessage = $"Loaded {PendingOutpasses.Count} pending outpasses.";
+            }
+            catch (Exception ex)
+            {
+                StatusMessage = $"Error: {ex.Message}";
+            }
+        }
+
+        [RelayCommand]
+        private async Task ApproveOutpass(PendingOutpass outpass)
+        {
+            await ActionOutpassInternal(outpass, "approve");
+        }
+
+        [RelayCommand]
+        private async Task RejectOutpass(PendingOutpass outpass)
+        {
+            await ActionOutpassInternal(outpass, "reject");
+        }
+
+        private async Task ActionOutpassInternal(PendingOutpass outpass, string action)
+        {
+            try
+            {
+                var message = await _adminService.ApproveOrRejectOutpassAsync(outpass.id, action, null);
+
+                if (!string.IsNullOrEmpty(message))
+                {
+                    StatusMessage = message;
+                    PendingOutpasses.Remove(outpass);
+                }
             }
             catch (Exception ex)
             {

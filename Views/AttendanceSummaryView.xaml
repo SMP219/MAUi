@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PApp.Views.AttendanceSummaryView"
+             Title="My Attendance">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <Label Text="My Attendance Summary"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="{Binding SummaryMessage}"
+                   FontSize="18"
+                   HorizontalOptions="Center"
+                   TextColor="Gray" />
+
+            <Label Text="{Binding OverallPercentage, StringFormat='Overall: {0:F2}%'}"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="{Binding TotalClasses, StringFormat='Classes: {0} total, {1} present'}"
+                   FontSize="16"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Per Faculty Breakdown"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   Margin="0,20,0,10" />
+
+            <CollectionView ItemsSource="{Binding FacultyBreakdown}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="15"
+                               CornerRadius="10"
+                               HasShadow="True"
+                               Margin="0,5">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{Binding faculty_name}"
+                                       FontSize="16"
+                                       TextColor="Black"
+                                       FontAttributes="Bold" />
+
+                                <Label Text="{Binding percentage, StringFormat='{0:F2}%'}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="Black" />
+
+                                <Label Text="{Binding total_classes, StringFormat='Classes: {0} total, {1} present'}" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>  
+            </CollectionView>
+
+            <Button Text="Refresh"
+                    Command="{Binding LoadAttendanceSummaryCommand}"
+                    BackgroundColor="#2196F3"
+                    TextColor="White" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
