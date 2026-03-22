@@ -77,6 +77,18 @@ namespace PApp.ViewModels
         [ObservableProperty]
         private ObservableCollection<PendingOutpass> pendingOutpasses = new();
 
+        [ObservableProperty]
+        private ObservableCollection<Complaint> pendingComplaints = new();
+
+        [ObservableProperty]
+        private Complaint? selectedComplaint;
+
+        //[ObservableProperty]
+        //private string replyText = string.Empty;
+
+        [ObservableProperty]
+        private string complaintsStatusMessage = "Pending complaints will appear here.";
+
         // Role change handler (auto-update visibility)
         partial void OnRoleChanged(string? value)
         {
@@ -280,6 +292,66 @@ namespace PApp.ViewModels
             {
                 StatusMessage = $"Error: {ex.Message}";
             }
+        }
+
+        [RelayCommand]
+        private async Task LoadPendingComplaints()
+        {
+            try
+            {
+                ComplaintsStatusMessage = "Loading...";
+
+                var result = await _adminService.GetPendingComplaintsAsync();
+
+                if (result == null)
+                {
+                    ComplaintsStatusMessage = "Failed to load pending complaints.";
+                    return;
+                }
+
+                PendingComplaints.Clear();
+                foreach (var c in result)
+                    PendingComplaints.Add(c);
+
+
+                ComplaintsStatusMessage = result.Count == 0 ? "No pending complaints." : $"Loaded {result.Count} pending complaints.";
+            }
+            catch (Exception ex)
+            {
+                ComplaintsStatusMessage = $"Error: {ex.Message}";
+            }
+        }
+
+
+        [RelayCommand]
+        private async Task ReplyToComplaint(Complaint complaint)
+        {
+            if (string.IsNullOrWhiteSpace(complaint.admin_reply))
+            {
+                ComplaintsStatusMessage = "Please enter a reply before sending.";
+                return;
+            }
+
+            try
+            {
+                var message = await _adminService.ReplyToComplaintAsync(complaint.id, complaint.admin_reply);
+
+                if (message != null)
+                {
+                    ComplaintsStatusMessage = message;
+                    PendingComplaints.Remove(complaint);
+                }
+            }
+            catch (Exception ex)
+            {
+                ComplaintsStatusMessage = $"Error: {ex.Message}";
+            }
+        }
+
+        [RelayCommand]
+        private void SelectComplaint(Complaint complaint)
+        {
+            SelectedComplaint = complaint;
         }
 
         [RelayCommand]

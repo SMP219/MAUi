@@ -1,13 +1,14 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Maui.Devices.Sensors;
+using Microsoft.Maui.Media;
 using PApp.Models;
 using PApp.Services;
 using System;
+using System.Collections.ObjectModel;
 using System.Threading.Tasks;
-using Microsoft.Maui.Media;
-using ZXing.Net.Maui;
-using Microsoft.Maui.Devices.Sensors;
 using System.Timers;
+using ZXing.Net.Maui;
 
 namespace PApp.ViewModels
 {
@@ -38,6 +39,18 @@ namespace PApp.ViewModels
         private int _qrCountdownSeconds = 30;
 
         private System.Timers.Timer? qrTimer;
+
+        [ObservableProperty]
+        private string complaintTitle = string.Empty;
+
+        [ObservableProperty]
+        private string complaintDescription = string.Empty;
+
+        [ObservableProperty]
+        private string complaintStatusMessage = "Submit a new complaint below";
+
+        public ObservableCollection<Complaint> MyComplaints { get; } = new();
+
 
         public StudentViewModel(StudentService studentService, LocationService locationService)
         {
@@ -230,6 +243,71 @@ namespace PApp.ViewModels
         private async Task GoToOutpassRequest()
         {
             await Shell.Current.GoToAsync("OutpassRequestPage");
+        }
+
+        [RelayCommand]
+        private async Task SubmitComplaint()
+        {
+            if (string.IsNullOrWhiteSpace(ComplaintTitle) || string.IsNullOrWhiteSpace(ComplaintDescription))
+            {
+                ComplaintStatusMessage = "Title and description are required.";
+                return;
+            }
+
+            try
+            {
+                ComplaintStatusMessage = "Submitting complaint...";
+
+                var request = new ComplaintRequest
+                {
+                    title = ComplaintTitle,
+                    description = ComplaintDescription
+                };
+
+                var response = await _studentService.SubmitComplaintAsync(request);
+
+                if (response == null)
+                {
+                    ComplaintStatusMessage = "Failed to submit complaint.";
+                    return;
+                }
+
+                ComplaintStatusMessage = response.message;
+                ComplaintTitle = string.Empty;
+                ComplaintDescription = string.Empty;
+
+                // Refresh the list after submit
+                await LoadMyComplaints();
+            }
+            catch (Exception ex)
+            {
+                ComplaintStatusMessage = $"Error: {ex.Message}";
+            }
+        }
+
+        [RelayCommand]
+        private async Task LoadMyComplaints()
+        {
+            try
+            {
+                var result = await _studentService.GetMyComplaintsAsync();
+
+                if (result == null)
+                {
+                    ComplaintStatusMessage = "Failed to load complaints.";
+                    return;
+                }
+
+                MyComplaints.Clear();
+                foreach (var c in result)
+                    MyComplaints.Add(c);
+
+                ComplaintStatusMessage = result.Count == 0 ? "No complaints found." : $"Loaded {result.Count} complaints.";
+            }
+            catch (Exception ex)
+            {
+                ComplaintStatusMessage = $"Error loading complaints: {ex.Message}";
+            }
         }
 
         [RelayCommand]

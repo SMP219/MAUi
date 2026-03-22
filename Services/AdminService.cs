@@ -210,5 +210,37 @@ namespace PApp.Services
             );
         }
 
+        public async Task<List<Complaint>?> GetPendingComplaintsAsync()
+        {
+            var token = await SecureStorage.GetAsync("auth_token");
+            if (string.IsNullOrEmpty(token))
+                throw new InvalidOperationException("No auth token.");
+
+            return await _apiClient.GetAsync<List<Complaint>>(
+                "admin/complaints/pending",
+                bearerToken: token
+            );
+        }
+
+        public async Task<string?> ReplyToComplaintAsync(int complaintId, string reply)
+        {
+            var token = await SecureStorage.GetAsync("auth_token");
+            if (string.IsNullOrEmpty(token))
+                throw new InvalidOperationException("No auth token.");
+
+            var body = new
+            {
+                reply = reply
+            };
+
+            var response = await _apiClient.PostAsync<object, Dictionary<string, string>>(
+                $"admin/complaint/{complaintId}/reply",
+                body,
+                bearerToken: token
+            );
+
+            return response?["message"];
+        }
+
     }
 }

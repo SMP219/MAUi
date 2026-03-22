@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:PApp.Models"
              x:Class="PApp.Views.AdminView"
+             x:Name="ThisPage"
              Title="Admin">
 
     <!-- Top-right Logout -->
@@ -26,7 +28,9 @@
                    FontAttributes="Bold"
                    HorizontalOptions="Center" />
 
-            <!-- Create User Card (unchanged) -->
+            <!-- ───────────────────────────────────────────── -->
+            <!-- Create User Card                             -->
+            <!-- ───────────────────────────────────────────── -->
             <Frame Padding="16"
                    CornerRadius="16"
                    HasShadow="True"
@@ -61,7 +65,9 @@
                 </VerticalStackLayout>
             </Frame>
 
-            <!-- Set Location Card (unchanged) -->
+            <!-- ───────────────────────────────────────────── -->
+            <!-- Set Location Card                            -->
+            <!-- ───────────────────────────────────────────── -->
             <Frame Padding="16"
                    CornerRadius="16"
                    HasShadow="True"
@@ -90,7 +96,9 @@
                 </VerticalStackLayout>
             </Frame>
 
-            <!-- Pending Outpasses Card (new section) -->
+            <!-- ───────────────────────────────────────────── -->
+            <!-- Pending Outpass Requests Card                -->
+            <!-- ───────────────────────────────────────────── -->
             <Frame Padding="16"
                    CornerRadius="16"
                    HasShadow="True"
@@ -108,8 +116,14 @@
                             BackgroundColor="#2196F3"
                             TextColor="White" />
 
-                    <CollectionView ItemsSource="{Binding PendingOutpasses}">
-                        <CollectionView.ItemTemplate>
+                    <Label Text="{Binding StatusMessage}"
+                           FontSize="14"
+                           TextColor="Gray" />
+
+                    <!-- Replaced CollectionView with BindableLayout to fix button tap inside ScrollView -->
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding PendingOutpasses}"
+                                         Spacing="8">
+                        <BindableLayout.ItemTemplate>
                             <DataTemplate>
                                 <Frame Padding="12"
                                        CornerRadius="10"
@@ -119,22 +133,32 @@
                                                FontSize="16"
                                                FontAttributes="Bold"
                                                TextColor="Black"/>
-                                        <Label Text="{Binding roll}" FontSize="14" TextColor="Black" />
-                                        <Label Text="{Binding reason}" FontSize="14" FontAttributes="Bold" TextColor="Black"/>
-                                        <Label Text="{Binding details}" FontSize="13" TextColor="DimGray" />
-                                        <Label Text="{Binding out_time, StringFormat='Out: {0}'}" FontSize="12" TextColor="Black"/>
-                                        <Label Text="{Binding expected_return_time, StringFormat='Expected Return: {0}'}" FontSize="12" TextColor="Black" />
+                                        <Label Text="{Binding roll}"
+                                               FontSize="14"
+                                               TextColor="Black" />
+                                        <Label Text="{Binding reason}"
+                                               FontSize="14"
+                                               FontAttributes="Bold"
+                                               TextColor="Black"/>
+                                        <Label Text="{Binding details}"
+                                               FontSize="13"
+                                               TextColor="DimGray" />
+                                        <Label Text="{Binding out_time, StringFormat='Out: {0}'}"
+                                               FontSize="12"
+                                               TextColor="Black"/>
+                                        <Label Text="{Binding expected_return_time, StringFormat='Expected Return: {0}'}"
+                                               FontSize="12"
+                                               TextColor="Black" />
 
-                                        <!-- Approve/Reject buttons - always enabled -->
                                         <HorizontalStackLayout Spacing="10">
                                             <Button Text="Approve"
-                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ApproveOutpassCommand}"
+                                                    Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.ApproveOutpassCommand}"
                                                     CommandParameter="{Binding .}"
                                                     BackgroundColor="#4CAF50"
                                                     TextColor="White" />
 
                                             <Button Text="Reject"
-                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RejectOutpassCommand}"
+                                                    Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.RejectOutpassCommand}"
                                                     CommandParameter="{Binding .}"
                                                     BackgroundColor="#F44336"
                                                     TextColor="White" />
@@ -142,23 +166,21 @@
                                     </VerticalStackLayout>
                                 </Frame>
                             </DataTemplate>
-                        </CollectionView.ItemTemplate>
-                    </CollectionView>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
 
-                    <Label Text="{Binding StatusMessage}"
-                           FontSize="14"
-                           TextColor="Gray" />
                 </VerticalStackLayout>
             </Frame>
 
-            <!-- Logs Card (unchanged) -->
+            <!-- ───────────────────────────────────────────── -->
+            <!-- Activity Logs Card                           -->
+            <!-- ───────────────────────────────────────────── -->
             <Frame Padding="16"
                    CornerRadius="16"
                    HasShadow="True"
                    BorderColor="#EEEEEE">
                 <VerticalStackLayout Spacing="8">
 
-                    <!-- Header row for logs -->
                     <Grid ColumnDefinitions="*,Auto"
                           VerticalOptions="Center">
                         <Label Text="Activity Logs"
@@ -176,7 +198,6 @@
                                 Grid.Column="1" />
                     </Grid>
 
-                    <!-- Simple filter: Limit -->
                     <HorizontalStackLayout Spacing="8">
                         <Label Text="Limit:"
                                TextColor="Black"
@@ -202,9 +223,11 @@
                            FontSize="12"
                            TextColor="Gray" />
 
-                    <CollectionView ItemsSource="{Binding Logs}"
-                                    Margin="0,8,0,0">
-                        <CollectionView.ItemTemplate>
+                    <!-- Replaced CollectionView with BindableLayout to fix button tap inside ScrollView -->
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Logs}"
+                                         Spacing="4"
+                                         Margin="0,8,0,0">
+                        <BindableLayout.ItemTemplate>
                             <DataTemplate>
                                 <Frame Padding="8"
                                        Margin="0,4"
@@ -237,8 +260,74 @@
                                     </VerticalStackLayout>
                                 </Frame>
                             </DataTemplate>
-                        </CollectionView.ItemTemplate>
-                    </CollectionView>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ───────────────────────────────────────────── -->
+            <!-- Pending Complaints Card                       -->
+            <!-- ───────────────────────────────────────────── -->
+            <Frame Padding="16"
+                   CornerRadius="16"
+                   HasShadow="True"
+                   BorderColor="#EEEEEE"
+                   Margin="0,20,0,0">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Pending Complaints"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <Button Text="Refresh Pending Complaints"
+                            Command="{Binding LoadPendingComplaintsCommand}"
+                            BackgroundColor="#2196F3"
+                            TextColor="White" />
+
+                    <Label Text="{Binding ComplaintsStatusMessage}"
+                           FontSize="14"
+                           TextColor="Gray"
+                           HorizontalOptions="Center" />
+
+                    <!-- Replaced CollectionView with BindableLayout to fix button tap inside ScrollView -->
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding PendingComplaints}"
+                                         Spacing="8">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:Complaint">
+                                <Frame Padding="12"
+                                       CornerRadius="10"
+                                       Margin="0,5">
+                                    <VerticalStackLayout Spacing="8">
+                                        <Label Text="{Binding student_id}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="Black"/>
+                                        <Label Text="{Binding roll}" FontSize="14" />
+                                        <Label Text="{Binding title}" FontSize="16" FontAttributes="Bold" />
+                                        <Label Text="{Binding description}" FontSize="14" TextColor="DimGray" />
+                                        <Label Text="{Binding created_at, StringFormat='Submitted: {0}'}" FontSize="12" TextColor="Gray" />
+
+                                        <Label Text="Admin Reply (required to send)"
+                                               FontSize="12"
+                                               TextColor="Black" />
+
+                                        <Editor Text="{Binding admin_reply}"
+                                                HeightRequest="80"
+                                                Placeholder="Type your reply here..."
+                                                TextColor="Black"/>
+
+                                        <Button Text="Send Reply"
+                                                Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.ReplyToComplaintCommand}"
+                                                CommandParameter="{Binding .}"
+                                                BackgroundColor="#4CAF50"
+                                                TextColor="White" />
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
                 </VerticalStackLayout>
             </Frame>
 

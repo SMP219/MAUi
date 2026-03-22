@@ -15,6 +15,9 @@
             <local:PercentageToProgressConverter x:Key="PercentageToProgressConverter" />
             <local:PercentageColorConverter x:Key="PercentageColorConverter" />
             <local:PresentClassesConverter x:Key="PresentClassesConverter" />
+            <local:ComplaintStatusColorConverter x:Key="ComplaintStatusColorConverter" />
+            <local:SelectedItemBackgroundConverter x:Key="SelectedItemBackgroundConverter" />
+            <local:IsNotNullConverter x:Key="IsNotNullConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>
